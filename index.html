@@ -124,7 +124,7 @@ button:disabled{opacity:.5;cursor:default}
 .bar .t{height:28px;background:var(--blue2);border-radius:6px;overflow:hidden}
 .bar .t span{display:block;height:100%;background:var(--blue);border-radius:6px;transition:width .3s}
 .bar.b2 .t span{background:var(--red)}.bar.b3 .t span{background:var(--gold)}
-.who{font-size:14px;color:var(--soft)}
+.who{font-size:15px;color:var(--soft)}.vcount{margin:14px 0 8px;font-weight:600;color:var(--ink)}.vlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.vlist li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}.vlist b{color:var(--ink)}.vch{white-space:nowrap}
 .nameform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.nameform input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:180px}.nameform button{font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer}
 .status{font-size:15px;padding:10px 14px;border-radius:10px;background:var(--blue2);margin:12px 0}
 .badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--gold);color:#10223a;margin-bottom:8px}
@@ -358,8 +358,11 @@ function tally(){
  const w=document.getElementById('who');
  const vs=Object.values(votes);
  if(!vs.length){w.textContent='No votes yet. Be the first.';return}
- const g={A:[],B:[]};vs.forEach(v=>{if(v.a)g.A.push(v.name);if(v.b)g.B.push(v.name)});
- w.textContent=[['A','Option A'],['B','Option B']].filter(([k])=>g[k].length).map(([k,l])=>l+': '+g[k].join(', ')).join('  ·  ')+'  ('+vs.length+(vs.length==1?' person':' people')+' voted)';
+ w.innerHTML='';
+ const h=document.createElement('p');h.className='vcount';h.textContent=vs.length+(vs.length==1?' person has':' people have')+' voted:';w.append(h);
+ const ul=document.createElement('ul');ul.className='vlist';
+ vs.slice().sort((x,y)=>x.name.localeCompare(y.name)).forEach(v=>{const li=document.createElement('li');const n=document.createElement('b');n.textContent=v.name;const c=document.createElement('span');c.className='vch';c.textContent=v.a&&v.b?'A and B (either works)':v.a?'Option A':'Option B';li.append(n,c);ul.append(li)});
+ w.append(ul);
 }
 function planView(){
  const lead=leader();const set=plan&&plan.choice;const k=set||lead||'A';const o=O[k];
