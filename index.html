@@ -244,7 +244,7 @@ button:disabled{opacity:.5;cursor:default}
 <h1>Comparing the two options</h1>
 <p>Both options catch the Vienna wine hiking weekend, Sat 25 and Sun 26 Sept, which is expected but not yet confirmed. The choice is which Oktoberfest weekend we're in Munich for.</p>
 <div class="grid">
-<div class="card"><div class="tag">Option A · roughly Sun 19 to Sun 26</div><h3>Oktoberfest opening, then Vienna</h3><p>Oktoberfest in Munich for roughly Sunday to Wednesday of the first week, then over to Vienna for the wine hiking weekend.</p><p><b>Trade-off:</b> the opening weekend is busy and opening-weekend rooms can cost more. Weekday evenings are moderate on the official crowd forecast.</p></div>
+<div class="card"><div class="tag">Option A · roughly Sat 18 to Sun 26</div><h3>Oktoberfest opening, then Vienna</h3><p>Oktoberfest in Munich from roughly the opening Saturday to Wednesday of the first week, then over to Vienna for the wine hiking weekend.</p><p><b>Trade-off:</b> the opening weekend is busy and opening-weekend rooms can cost more. Weekday evenings are moderate on the official crowd forecast.</p></div>
 <div class="card"><div class="tag">Option B · roughly Fri 24 to Sun Oct 3</div><h3>Vienna, then Oktoberfest finale</h3><p>Vienna first for the wine hiking weekend, work days in between, then Oktoberfest in Munich for roughly its last five days, Wednesday to Sunday, ending on German Unity Day.</p><p><b>Trade-off:</b> the closing weekend is very busy, and weekend tent reservations are the hardest to get.</p></div>
 </div>
 <p style="margin-top:16px">Train: direct ÖBB Railjet between Munich and Vienna, about 4 to 4.5 hours (<a href="https://www.oebb.at/en/">oebb.at</a>).</p>
@@ -324,11 +324,11 @@ button:disabled{opacity:.5;cursor:default}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=['Sat 18','Sun 19','Mon 20','Tue 21','Wed 22','Thu 23','Fri 24','Sat 25','Sun 26','Mon 27','Tue 28','Wed 29','Thu 30','Fri 1','Sat 2','Sun 3'];
 const O={
-A:{name:'Option A',title:'Oktoberfest opening, then Vienna',when:'Roughly Sun 19 to Sun 26 Sept',
- tl:['','mu','mu','mu','mu','wo','wo','vi wk','vi wk','','','','','','',''],
- pro:['Catch the tail of the opening weekend, like the Sunday parade','Weekday evenings are moderate on the crowd forecast','Oktoberfest and wine in one stretch'],
+A:{name:'Option A',title:'Oktoberfest opening, then Vienna',when:'Roughly Sat 18 to Sun 26 Sept',
+ tl:['mu','mu','mu','mu','mu','wo','wo','vi wk','vi wk','','','','','','',''],
+ pro:['Be there for the opening weekend, Saturday and Sunday','Weekday evenings are moderate on the crowd forecast','Oktoberfest and wine in one stretch'],
  con:['The opening weekend is busy','Opening-weekend rooms can cost more','Less room for work days'],
- steps:[['Around Sun 19 to Wed 22','Oktoberfest in Munich','Roughly these four days in Munich. Which days we go and any tent reservations are still to be decided.',''],['Thu 23 to Fri 24','Over to Vienna','Work days and the train to Vienna, whenever suits.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v']]},
+ steps:[['Around Sat 18 to Wed 22','Oktoberfest in Munich','Roughly these five days in Munich. Which days we go and any tent reservations are still to be decided.',''],['Thu 23 to Fri 24','Over to Vienna','Work days and the train to Vienna, whenever suits.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v']]},
 B:{name:'Option B',title:'Vienna, then Oktoberfest finale',when:'Roughly Fri 24 to Sun Oct 3',
  tl:['','','','','','','vi','vi wk','vi wk','wo','wo','mu','mu','mu','mu','mu'],
  pro:['Wine weekend first, then finish on Oktoberfest\'s closing weekend','A Wednesday start eases in before the weekend','Room for work days in between'],
@@ -376,7 +376,7 @@ function render(){cards();tally();planView();document.getElementById('rmv').hidd
 
 const dt=[['Oktoberfest opening weekend','Sept 18-19','Confirmed'],['Oktoberfest first full week','Sept 20-24','Confirmed'],['Italian Weekend at Oktoberfest','Sept 24-26','Traditional second weekend'],['Vienna Weinwandertag','Sept 25-26','Expected, not yet confirmed',1],['Oktoberfest second full week','Sept 27 - Oct 1','Confirmed'],['Oktoberfest closing weekend','Oct 2-3','Confirmed'],['German Unity Day','Oct 3','Confirmed']];
 document.getElementById('dt').innerHTML=dt.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="st${r[3]?' x':''}">${r[2]}</span></td></tr>`).join('');
-const H=[['Sat 18',[2,2,3]],['Sun 19 A',[2,2,1]],['Mon 20 A',[0,0,1]],['Tue 21 A',[0,1,1]],['Wed 22 A',[0,1,1]],['Thu 23',[0,1,1]],['Fri 24',[0,1,2]],['Sat 25',[2,3,3]],['Sun 26',[2,3,1]],['Mon 27',[0,0,1]],['Tue 28',[0,1,1]],['Wed 29 B',[0,1,1]],['Thu 30 B',[0,1,1]],['Fri Oct 1 B',[0,1,2]],['Sat Oct 2 B',[2,3,3]],['Sun Oct 3 B',[2,3,1]]];
+const H=[['Sat 18 A',[2,2,3]],['Sun 19 A',[2,2,1]],['Mon 20 A',[0,0,1]],['Tue 21 A',[0,1,1]],['Wed 22 A',[0,1,1]],['Thu 23',[0,1,1]],['Fri 24',[0,1,2]],['Sat 25',[2,3,3]],['Sun 26',[2,3,1]],['Mon 27',[0,0,1]],['Tue 28',[0,1,1]],['Wed 29 B',[0,1,1]],['Thu 30 B',[0,1,1]],['Fri Oct 1 B',[0,1,2]],['Sat Oct 2 B',[2,3,3]],['Sun Oct 3 B',[2,3,1]]];
 const lab=['Relaxed','Moderate','Busy','Very busy'];
 document.getElementById('heat').innerHTML='<div class="h">September</div><div class="h c">10am-3pm</div><div class="h c">3-6pm</div><div class="h c">After 6pm</div>'+H.map(([d,v])=>`<div class="h${/ [AB]$/.test(d)?' b':''}">${d}</div>`+v.map(x=>`<div class="l${x}" title="${d.replace(/ [AB]$/,'')}: ${lab[x]}"><span class="sr">${lab[x]}</span></div>`).join('')).join('');
 
