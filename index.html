@@ -111,6 +111,7 @@ footer a{color:#fff!important}
 .mini i.mu{background:var(--blue)}.mini i.vi{background:var(--red)}.mini i.wo{background:light-dark(#c9d1db,#3a4657)}
 .mini i.wk{outline:2px dashed var(--gold);outline-offset:-2px}
 .mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.facts{margin:0;padding-left:20px;display:block!important;columns:auto!important}.facts li{margin:4px 0}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc ul{margin:0;padding-left:18px;font-size:15px}.pc li{margin:3px 0}
 .pc b{display:block;font-size:14px;margin-bottom:2px}
@@ -244,8 +245,8 @@ button:disabled{opacity:.5;cursor:default}
 <h1>Comparing the two options</h1>
 <p>Both options catch the Vienna wine hiking weekend, Sat 25 and Sun 26 Sept, which is expected but not yet confirmed. The choice is which Oktoberfest weekend we're in Munich for.</p>
 <div class="grid">
-<div class="card"><div class="tag">Option A · roughly Sat 18 to Sun 26</div><h3>Oktoberfest opening, then Vienna</h3><p>Oktoberfest in Munich from roughly the opening Saturday to Wednesday of the first week, then over to Vienna for the wine hiking weekend.</p><p><b>Trade-off:</b> the opening weekend is busy and opening-weekend rooms can cost more. Weekday evenings are moderate on the official crowd forecast.</p></div>
-<div class="card"><div class="tag">Option B · roughly Fri 24 to Sun Oct 3</div><h3>Vienna, then Oktoberfest finale</h3><p>Vienna first for the wine hiking weekend, work days in between, then Oktoberfest in Munich for roughly its last five days, Wednesday to Sunday, ending on German Unity Day.</p><p><b>Trade-off:</b> the closing weekend is very busy, and weekend tent reservations are the hardest to get.</p></div>
+<div class="card"><div class="tag">Option A · roughly Sat 18 to Sun 26</div><h3>Oktoberfest opening, then Vienna</h3><p>Oktoberfest in Munich from roughly the opening Saturday to Wednesday of the first week, then over to Vienna for the wine hiking weekend.</p><p>Weekday evenings at Oktoberfest are moderate on the official crowd forecast.</p></div>
+<div class="card"><div class="tag">Option B · roughly Fri 24 to Sun Oct 3</div><h3>Vienna, then Oktoberfest finale</h3><p>Vienna first for the wine hiking weekend, work days in between, then Oktoberfest in Munich for roughly its last five days, Wednesday to Sunday, ending on German Unity Day.</p></div>
 </div>
 <p style="margin-top:16px">Train: direct ÖBB Railjet between Munich and Vienna, about 4 to 4.5 hours (<a href="https://www.oebb.at/en/">oebb.at</a>).</p>
 </div></main>
@@ -326,13 +327,11 @@ const D=['Sat 18','Sun 19','Mon 20','Tue 21','Wed 22','Thu 23','Fri 24','Sat 25'
 const O={
 A:{name:'Option A',title:'Oktoberfest opening, then Vienna',when:'Roughly Sat 18 to Sun 26 Sept',
  tl:['mu','mu','mu','mu','mu','wo','vi','vi wk','vi wk','','','','','','',''],
- pro:['Be there for the opening weekend, Saturday and Sunday','Weekday evenings are moderate on the crowd forecast','Oktoberfest and wine in one stretch'],
- con:['The opening weekend is busy','Opening-weekend rooms can cost more','Less room for work days'],
+ pro:['Oktoberfest opening weekend, Saturday and Sunday','Oktoberfest weekday evenings are moderate on the crowd forecast','Arrive in Vienna Friday for the wine weekend','Oktoberfest and wine in one stretch'],
  steps:[['Around Sat 18 to Wed 22','Oktoberfest in Munich','Roughly these five days in Munich. Which days we go and any tent reservations are still to be decided.',''],['Thu 23','Work day','In Munich, or travel early if you like.',''],['Fri 24','Arrive in Vienna','The Friday before the wine weekend.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v']]},
 B:{name:'Option B',title:'Vienna, then Oktoberfest finale',when:'Roughly Fri 24 to Sun Oct 3',
  tl:['','','','','','','vi','vi wk','vi wk','wo','wo','mu','mu','mu','mu','mu'],
- pro:['Wine weekend first, then finish on Oktoberfest\'s closing weekend','A Wednesday start eases in before the weekend','Room for work days in between'],
- con:['The closing weekend is very busy','Weekend tent reservations are the hardest to get','Longer trip overall'],
+ pro:['Arrive in Vienna Friday for the wine weekend','Work days in between','Oktoberfest\'s closing weekend, ending on German Unity Day','A Wednesday start at Oktoberfest, before the weekend'],
  steps:[['Fri 24','Arrive in Vienna','The Friday before the wine weekend.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v'],['Mon 27 to Tue 28','Work days','In Vienna, Munich or wherever, then over to Munich.','v'],['Around Wed 29 to Sun Oct 3','Oktoberfest in Munich','Roughly these five days, ending on German Unity Day. Which days we go and any tent reservations are still to be decided.','']]}
 };
 let votes={},plan=null,db=null;
@@ -346,7 +345,7 @@ function cards(){
  <div class="k">${o.name}${lead==k?' · leading':''}</div><h3>${o.title}</h3><div class="when2">${o.when}</div>
  <div class="mini">${o.tl.map((c,i)=>`<i class="${c}" title="${D[i]}"></i>`).join('')}</div>
  <div class="mlab"><span>Sat 18</span><span>Sun 26</span><span>Sun Oct 3</span></div>
- <div class="pc"><div class="p"><b>Pros</b><ul>${o.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="c"><b>Cons</b><ul>${o.con.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <ul class="facts">${o.pro.map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="vote"><button data-v="${k}" class="${on?'on':''}" aria-pressed="${!!on}" ${db?'':'disabled'}>${on?'✓ You voted '+k:'Vote '+k}</button></div></div>`}).join('');
 }
 function myVote(){return me&&votes[me]?votes[me]:null}
