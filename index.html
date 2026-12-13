@@ -325,15 +325,15 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const D=['Sat 18','Sun 19','Mon 20','Tue 21','Wed 22','Thu 23','Fri 24','Sat 25','Sun 26','Mon 27','Tue 28','Wed 29','Thu 30','Fri 1','Sat 2','Sun 3'];
 const O={
 A:{name:'Option A',title:'Oktoberfest opening, then Vienna',when:'Roughly Sat 18 to Sun 26 Sept',
- tl:['mu','mu','mu','mu','mu','wo','wo','vi wk','vi wk','','','','','','',''],
+ tl:['mu','mu','mu','mu','mu','wo','vi','vi wk','vi wk','','','','','','',''],
  pro:['Be there for the opening weekend, Saturday and Sunday','Weekday evenings are moderate on the crowd forecast','Oktoberfest and wine in one stretch'],
  con:['The opening weekend is busy','Opening-weekend rooms can cost more','Less room for work days'],
- steps:[['Around Sat 18 to Wed 22','Oktoberfest in Munich','Roughly these five days in Munich. Which days we go and any tent reservations are still to be decided.',''],['Thu 23 to Fri 24','Over to Vienna','Work days and the train to Vienna, whenever suits.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v']]},
+ steps:[['Around Sat 18 to Wed 22','Oktoberfest in Munich','Roughly these five days in Munich. Which days we go and any tent reservations are still to be decided.',''],['Thu 23','Work day','In Munich, or travel early if you like.',''],['Fri 24','Arrive in Vienna','The Friday before the wine weekend.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v']]},
 B:{name:'Option B',title:'Vienna, then Oktoberfest finale',when:'Roughly Fri 24 to Sun Oct 3',
  tl:['','','','','','','vi','vi wk','vi wk','wo','wo','mu','mu','mu','mu','mu'],
  pro:['Wine weekend first, then finish on Oktoberfest\'s closing weekend','A Wednesday start eases in before the weekend','Room for work days in between'],
  con:['The closing weekend is very busy','Weekend tent reservations are the hardest to get','Longer trip overall'],
- steps:[['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed. Arrive in Vienna whenever suits beforehand.','v'],['Mon 27 to Tue 28','Work days','In Vienna, Munich or wherever, then over to Munich.','v'],['Around Wed 29 to Sun Oct 3','Oktoberfest in Munich','Roughly these five days, ending on German Unity Day. Which days we go and any tent reservations are still to be decided.','']]}
+ steps:[['Fri 24','Arrive in Vienna','The Friday before the wine weekend.','v'],['Sat 25 to Sun 26','Vienna wine hiking weekend','Expected dates, not yet confirmed.','v'],['Mon 27 to Tue 28','Work days','In Vienna, Munich or wherever, then over to Munich.','v'],['Around Wed 29 to Sun Oct 3','Oktoberfest in Munich','Roughly these five days, ending on German Unity Day. Which days we go and any tent reservations are still to be decided.','']]}
 };
 let votes={},plan=null,db=null;
 let myName=localStorage.getItem('okt-name')||'';
